@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { PHONE, PHONE_LINK, WHATSAPP_LINK, LOGIN_URL } from "@/lib/utils";
+import { PHONE, PHONE_LINK, WHATSAPP_LINK, LOGIN_URL, EMAIL } from "@/lib/utils";
 
 export default function Header() {
   const t = useTranslations("nav");
@@ -38,21 +38,45 @@ export default function Header() {
     <>
       {/* Fixed wrapper for top bar + nav */}
       <div className="fixed top-0 left-0 right-0 z-[1000]">
-        {/* Top Bar - always visible */}
-        <div className="bg-dark text-white text-xs py-2 hidden sm:block">
-          <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <a href={PHONE_LINK} className="flex items-center gap-1.5 text-primary font-semibold hover:text-primary-hover transition-colors">
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+        {/* Tarja superior — visível em mobile e desktop.
+            Antes era `hidden sm:block`: telefone, idioma e login só existiam no
+            desktop. Agora o e-mail da empresa é o item principal e aparece nos
+            dois; no mobile o telefone acompanha e os itens secundários (badge,
+            idioma, login) recuam para o menu, que já os tem. */}
+        <div className="bg-dark text-white text-[11px] sm:text-xs h-9 sm:h-11 flex items-center overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full px-3 sm:px-4 flex flex-nowrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="flex items-center gap-1.5 text-white/90 hover:text-primary transition-colors min-w-0"
+              >
+                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span className="truncate">{EMAIL}</span>
+              </a>
+
+              <a href={PHONE_LINK} className="hidden md:flex items-center gap-1.5 text-primary font-semibold hover:text-primary-hover transition-colors whitespace-nowrap">
+                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
                 {PHONE}
               </a>
-              <span className="bg-primary text-dark font-bold px-3 py-0.5 rounded-full text-[10px] animate-pulse">
+
+              <span className="hidden xl:inline bg-primary text-dark font-bold px-3 py-0.5 rounded-full text-[10px] whitespace-nowrap animate-pulse motion-reduce:animate-none">
                 {locale === "pt" ? "Teste Gratis por 14 Dias!" : locale === "es" ? "Prueba Gratis 14 Dias!" : "Free 14-Day Trial!"}
               </span>
             </div>
-            <div className="flex items-center gap-4">
-              <LanguageSwitcher />
-              <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
+
+            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+              <a href={PHONE_LINK} className="md:hidden flex items-center gap-1 text-primary font-semibold whitespace-nowrap" aria-label={PHONE}>
+                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                {PHONE}
+              </a>
+              <div className="hidden sm:block"><LanguageSwitcher /></div>
+              <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className="hidden lg:inline text-gray-400 hover:text-primary transition-colors whitespace-nowrap">
                 {locale === "pt" ? "JA TENHO CONTA" : locale === "es" ? "YA TENGO CUENTA" : "LOGIN"}
               </a>
             </div>

@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="m-0 p-0 min-h-screen bg-white text-dark antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
-          <main className="pt-[100px] sm:pt-[104px]">{children}</main>
+          <main className="pt-[101px] sm:pt-[109px]">{children}</main>
           <Footer />
           <FloatingContact />
           <GHLFormTracker />
